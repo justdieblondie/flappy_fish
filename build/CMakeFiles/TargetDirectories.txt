@@ -1,0 +1,3 @@
+/home/blondie/dev/flappy_2/build/CMakeFiles/flappy.dir
+/home/blondie/dev/flappy_2/build/CMakeFiles/edit_cache.dir
+/home/blondie/dev/flappy_2/build/CMakeFiles/rebuild_cache.dir
