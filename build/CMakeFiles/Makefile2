@@ -54,10 +54,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/blondie/dev/flappy_2
+CMAKE_SOURCE_DIR = /home/blondie/dev/flappy
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/blondie/dev/flappy_2/build
+CMAKE_BINARY_DIR = /home/blondie/dev/flappy/build
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -85,14 +85,14 @@ clean: CMakeFiles/flappy.dir/clean
 CMakeFiles/flappy.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy.dir/build.make CMakeFiles/flappy.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy.dir/build.make CMakeFiles/flappy.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/blondie/dev/flappy_2/build/CMakeFiles --progress-num=1,2 "Built target flappy"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/blondie/dev/flappy/build/CMakeFiles --progress-num=1,2 "Built target flappy"
 .PHONY : CMakeFiles/flappy.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/flappy.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/blondie/dev/flappy_2/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/blondie/dev/flappy/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/flappy.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/blondie/dev/flappy_2/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/blondie/dev/flappy/build/CMakeFiles 0
 .PHONY : CMakeFiles/flappy.dir/rule
 
 # Convenience name for target.
@@ -102,7 +102,7 @@ flappy: CMakeFiles/flappy.dir/rule
 # codegen rule for target.
 CMakeFiles/flappy.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy.dir/build.make CMakeFiles/flappy.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/blondie/dev/flappy_2/build/CMakeFiles --progress-num=1,2 "Finished codegen for target flappy"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/blondie/dev/flappy/build/CMakeFiles --progress-num=1,2 "Finished codegen for target flappy"
 .PHONY : CMakeFiles/flappy.dir/codegen
 
 # clean rule for target.

@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/blondie/dev/flappy_2/main.cpp" "CMakeFiles/flappy.dir/main.cpp.o" "gcc" "CMakeFiles/flappy.dir/main.cpp.o.d"
+  "/home/blondie/dev/flappy/main.cpp" "CMakeFiles/flappy.dir/main.cpp.o" "gcc" "CMakeFiles/flappy.dir/main.cpp.o.d"
   "" "flappy" "gcc" "CMakeFiles/flappy.dir/link.d"
   )
 

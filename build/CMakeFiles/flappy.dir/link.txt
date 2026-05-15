@@ -1,1 +1,1 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/flappy.dir/link.d CMakeFiles/flappy.dir/main.cpp.o -o flappy  /usr/lib/libraylib.so.6.0.0 /usr/lib/libbox2d.so.3.1.1 -lm
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/flappy.dir/link.d CMakeFiles/flappy.dir/main.cpp.o -o flappy  /usr/lib/libraylib.so.6.0.0 /usr/lib/libbox2d.so.3.1.1 -lm

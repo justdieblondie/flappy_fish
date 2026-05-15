@@ -72,6 +72,8 @@ int main()
     const float fishX = 160.0f;
     float fishY = screenHeight * 0.5f;
     float fishVelocity = 0.0f;
+    float restingFishRotation = 0.0f;
+    bool fishRestingOnSeaFloor = false;
 
     const float gravity = 930.0f;
     const float swimForce = -365.0f;
@@ -86,6 +88,7 @@ int main()
     const float obstacleBlockSize = 8.0f;
     const float obstacleSpawnLead = 520.0f;
     const float pickupHeartPixelSize = 4.0f;
+    const float gameOverMotionDuration = 1.0f;
 
     const Color obstacleColor = {27, 115, 126, 255};
     const Color obstacleHighlightColor = {42, 151, 144, 255};
@@ -476,6 +479,94 @@ int main()
         }
     };
 
+    auto currentFishRotation = [&]()
+    {
+        return std::clamp(fishVelocity / 16.0f, -22.0f, 32.0f);
+    };
+
+    auto startGameOver = [&]()
+    {
+        state = GameState::GameOver;
+        gameOverMotionTimer = gameOverMotionDuration;
+    };
+
+    auto clampFishToSeaFloor = [&]()
+    {
+        const float lowestFishY = seaFloorY - fishCollisionHeight * 0.5f;
+        if (fishY > lowestFishY)
+        {
+            if (!fishRestingOnSeaFloor)
+            {
+                restingFishRotation = currentFishRotation();
+                fishRestingOnSeaFloor = true;
+            }
+
+            fishY = lowestFishY;
+            fishVelocity = 0.0f;
+        }
+    };
+
+    auto advanceWorldObjects = [&](float stepDt)
+    {
+        for (Obstacle &obstacle : obstacles)
+        {
+            obstacle.x -= currentObstacleSpeed() * stepDt;
+            syncObstacleBlocks(obstacle);
+        }
+
+        for (HeartPickup &heart : heartPickups)
+        {
+            if (!heart.collected)
+            {
+                heart.x -= currentObstacleSpeed() * stepDt;
+            }
+        }
+    };
+
+    auto obstacleCanBeRemoved = [&](const Obstacle &obstacle)
+    {
+        bool hasReleasedBlocks = false;
+        bool hasVisibleReleasedBlocks = false;
+
+        for (const ObstacleBlock &block : obstacle.blocks)
+        {
+            if (!block.released || !b2Body_IsValid(block.body))
+            {
+                continue;
+            }
+
+            hasReleasedBlocks = true;
+            const b2Vec2 position = b2Body_GetPosition(block.body);
+            const float blockX = ToPixels(position.x);
+            const float blockY = ToPixels(position.y);
+
+            if (blockX + block.width * 0.5f > -160.0f &&
+                blockX - block.width * 0.5f < screenWidth + 160.0f &&
+                blockY + block.height * 0.5f > -160.0f &&
+                blockY - block.height * 0.5f < screenHeight + 160.0f)
+            {
+                hasVisibleReleasedBlocks = true;
+                break;
+            }
+        }
+
+        if (hasReleasedBlocks)
+        {
+            return !hasVisibleReleasedBlocks;
+        }
+
+        return obstacle.x + obstacleWidth < -40.0f;
+    };
+
+    auto removeExpiredObstacles = [&]()
+    {
+        while (!obstacles.empty() && obstacleCanBeRemoved(obstacles.front()))
+        {
+            destroyObstacleBodies(obstacles.front());
+            obstacles.erase(obstacles.begin());
+        }
+    };
+
     auto resetGame = [&]()
     {
         createWorld();
@@ -486,6 +577,8 @@ int main()
         lives = 3;
         obstaclesCreated = 0;
         gameOverMotionTimer = 0.0f;
+        restingFishRotation = 0.0f;
+        fishRestingOnSeaFloor = false;
         fishY = screenHeight * 0.5f;
         fishVelocity = swimForce;
         fillObstacleQueue();
@@ -512,6 +605,8 @@ int main()
                 const float motionDt = std::min(dt, gameOverMotionTimer);
                 fishVelocity += gravity * motionDt;
                 fishY += fishVelocity * motionDt;
+                clampFishToSeaFloor();
+                advanceWorldObjects(motionDt);
                 b2World_Step(worldId, motionDt, 4);
                 gameOverMotionTimer -= motionDt;
 
@@ -545,7 +640,8 @@ int main()
 
             if (fishCollider.y < 0.0f || fishCollider.y + fishCollider.height > seaFloorY)
             {
-                state = GameState::GameOver;
+                startGameOver();
+                clampFishToSeaFloor();
             }
 
             for (Obstacle &obstacle : obstacles)
@@ -583,8 +679,7 @@ int main()
                         lives -= 1;
                         if (lives <= 0)
                         {
-                            state = GameState::GameOver;
-                            gameOverMotionTimer = 0.5f;
+                            startGameOver();
                         }
                     }
 
@@ -627,11 +722,7 @@ int main()
 
             b2World_Step(worldId, dt, 4);
 
-            if (!obstacles.empty() && obstacles.front().x + obstacleWidth < -40.0f)
-            {
-                destroyObstacleBodies(obstacles.front());
-                obstacles.erase(obstacles.begin());
-            }
+            removeExpiredObstacles();
 
             fillObstacleQueue();
 
@@ -687,7 +778,7 @@ int main()
         DrawRectangle(0, static_cast<int>(seaFloorY), screenWidth, screenHeight - static_cast<int>(seaFloorY), {228, 187, 104, 255});
         DrawRectangle(0, static_cast<int>(seaFloorY), screenWidth, 8, {196, 152, 72, 255});
 
-        const float fishRotation = std::clamp(fishVelocity / 16.0f, -22.0f, 32.0f);
+        const float fishRotation = fishRestingOnSeaFloor ? restingFishRotation : currentFishRotation();
         if (fishTexture.id > 0)
         {
             Rectangle source = {0.0f, 0.0f, static_cast<float>(fishTexture.width), static_cast<float>(fishTexture.height)};
@@ -707,19 +798,18 @@ int main()
         }
 
         DrawText(TextFormat("%d", score), screenWidth / 2 - MeasureText(TextFormat("%d", score), 56) / 2, 28, 56, WHITE);
-        DrawText(TextFormat("Record: %d", record), 18, 18, 24, DARKBLUE);
+        const char *recordText = TextFormat("Record: %d", record);
+        DrawText(recordText, screenWidth - MeasureText(recordText, 24) - 18, 18, 24, DARKBLUE);
 
         const int visibleLives = std::max(lives, 0);
         const char *livesText = TextFormat("%dx", visibleLives);
         const int livesFontSize = 28;
-        const int livesTextWidth = MeasureText(livesText, livesFontSize);
         const float heartPixelSize = 6.0f;
-        const float heartWidth = heartPixelSize * 7.0f;
-        const float heartX = static_cast<float>(screenWidth) - heartWidth - 18.0f;
+        const float heartX = 18.0f;
         const float heartY = 14.0f;
 
-        DrawText(livesText, static_cast<int>(heartX - livesTextWidth - 14.0f), 17, livesFontSize, RED);
         drawPixelHeart(heartX, heartY, heartPixelSize, RED);
+        DrawText(livesText, static_cast<int>(heartX + heartPixelSize * 7.0f + 14.0f), 17, livesFontSize, RED);
 
         if (state == GameState::Start)
         {

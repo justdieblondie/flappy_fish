@@ -20,6 +20,7 @@ events:
     names:
       - "uname"
     candidate_directories:
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -31,7 +32,9 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     searched_directories:
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/uname"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/uname"
       - "/home/blondie/.pyenv/shims/uname"
       - "/home/blondie/.pyenv/bin/uname"
@@ -39,6 +42,7 @@ events:
     found: "/usr/bin/uname"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -50,6 +54,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "message-v1"
     backtrace:
@@ -78,6 +83,7 @@ events:
       - "make"
       - "smake"
     candidate_directories:
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -89,7 +95,9 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     searched_directories:
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gmake"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gmake"
       - "/home/blondie/.pyenv/shims/gmake"
       - "/home/blondie/.pyenv/bin/gmake"
@@ -101,6 +109,8 @@ events:
       - "/usr/bin/site_perl/gmake"
       - "/usr/bin/vendor_perl/gmake"
       - "/usr/bin/core_perl/gmake"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gmake"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/make"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/make"
       - "/home/blondie/.pyenv/shims/make"
       - "/home/blondie/.pyenv/bin/make"
@@ -108,6 +118,7 @@ events:
     found: "/usr/bin/make"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -119,6 +130,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -145,6 +157,7 @@ events:
       - "icx"
       - "clang"
     candidate_directories:
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -156,7 +169,9 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     searched_directories:
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/cc"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/cc"
       - "/home/blondie/.pyenv/shims/cc"
       - "/home/blondie/.pyenv/bin/cc"
@@ -164,6 +179,7 @@ events:
     found: "/usr/bin/cc"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -175,6 +191,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -202,6 +219,7 @@ events:
     found: "/usr/share/cmake/Modules/CMakeCCompilerId.c.in"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -213,6 +231,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "message-v1"
     backtrace:
@@ -233,7 +252,7 @@ events:
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
       
       The C compiler identification is GNU, found in:
-        /home/blondie/dev/flappy_2/build/CMakeFiles/4.3.2/CompilerIdC/a.out
+        /home/blondie/dev/flappy/build/CMakeFiles/4.3.2/CompilerIdC/a.out
       
   -
     kind: "find-v1"
@@ -256,6 +275,7 @@ events:
       - "ar"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -266,9 +286,11 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     found: "/usr/bin/ar"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -280,6 +302,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -301,6 +324,7 @@ events:
       - "ranlib"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -311,9 +335,11 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     found: "/usr/bin/ranlib"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -325,6 +351,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -346,6 +373,7 @@ events:
       - "strip"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -356,9 +384,11 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     found: "/usr/bin/strip"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -370,6 +400,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -391,6 +422,7 @@ events:
       - "ld"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -401,9 +433,11 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     found: "/usr/bin/ld"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -415,6 +449,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -436,6 +471,7 @@ events:
       - "nm"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -446,9 +482,11 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     found: "/usr/bin/nm"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -460,6 +498,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -481,6 +520,7 @@ events:
       - "objdump"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -491,9 +531,11 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     found: "/usr/bin/objdump"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -505,6 +547,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -526,6 +569,7 @@ events:
       - "objcopy"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -536,9 +580,11 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     found: "/usr/bin/objcopy"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -550,6 +596,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -571,6 +618,7 @@ events:
       - "readelf"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -581,9 +629,11 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     found: "/usr/bin/readelf"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -595,6 +645,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -616,6 +667,7 @@ events:
       - "dlltool"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -626,8 +678,10 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     searched_directories:
       - "/usr/bin/dlltool"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/dlltool"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/dlltool"
       - "/home/blondie/.pyenv/shims/dlltool"
       - "/home/blondie/.pyenv/bin/dlltool"
@@ -638,9 +692,11 @@ events:
       - "/usr/bin/site_perl/dlltool"
       - "/usr/bin/vendor_perl/dlltool"
       - "/usr/bin/core_perl/dlltool"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/dlltool"
     found: false
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -652,6 +708,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -673,6 +730,7 @@ events:
       - "addr2line"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -683,9 +741,11 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     found: "/usr/bin/addr2line"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -697,6 +757,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -718,6 +779,7 @@ events:
       - "tapi"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -728,8 +790,10 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     searched_directories:
       - "/usr/bin/tapi"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/tapi"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/tapi"
       - "/home/blondie/.pyenv/shims/tapi"
       - "/home/blondie/.pyenv/bin/tapi"
@@ -740,9 +804,11 @@ events:
       - "/usr/bin/site_perl/tapi"
       - "/usr/bin/vendor_perl/tapi"
       - "/usr/bin/core_perl/tapi"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/tapi"
     found: false
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -754,6 +820,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -778,6 +845,7 @@ events:
       - "gcc-ar"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -788,8 +856,10 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     searched_directories:
       - "/usr/bin/gcc-ar-16.1"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ar-16.1"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ar-16.1"
       - "/home/blondie/.pyenv/shims/gcc-ar-16.1"
       - "/home/blondie/.pyenv/bin/gcc-ar-16.1"
@@ -800,7 +870,9 @@ events:
       - "/usr/bin/site_perl/gcc-ar-16.1"
       - "/usr/bin/vendor_perl/gcc-ar-16.1"
       - "/usr/bin/core_perl/gcc-ar-16.1"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ar-16.1"
       - "/usr/bin/gcc-ar-16"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ar-16"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ar-16"
       - "/home/blondie/.pyenv/shims/gcc-ar-16"
       - "/home/blondie/.pyenv/bin/gcc-ar-16"
@@ -811,7 +883,9 @@ events:
       - "/usr/bin/site_perl/gcc-ar-16"
       - "/usr/bin/vendor_perl/gcc-ar-16"
       - "/usr/bin/core_perl/gcc-ar-16"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ar-16"
       - "/usr/bin/gcc-ar16"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ar16"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ar16"
       - "/home/blondie/.pyenv/shims/gcc-ar16"
       - "/home/blondie/.pyenv/bin/gcc-ar16"
@@ -822,9 +896,11 @@ events:
       - "/usr/bin/site_perl/gcc-ar16"
       - "/usr/bin/vendor_perl/gcc-ar16"
       - "/usr/bin/core_perl/gcc-ar16"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ar16"
     found: "/usr/bin/gcc-ar"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -836,6 +912,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -860,6 +937,7 @@ events:
       - "gcc-ranlib"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -870,8 +948,10 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     searched_directories:
       - "/usr/bin/gcc-ranlib-16.1"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ranlib-16.1"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ranlib-16.1"
       - "/home/blondie/.pyenv/shims/gcc-ranlib-16.1"
       - "/home/blondie/.pyenv/bin/gcc-ranlib-16.1"
@@ -882,7 +962,9 @@ events:
       - "/usr/bin/site_perl/gcc-ranlib-16.1"
       - "/usr/bin/vendor_perl/gcc-ranlib-16.1"
       - "/usr/bin/core_perl/gcc-ranlib-16.1"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ranlib-16.1"
       - "/usr/bin/gcc-ranlib-16"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ranlib-16"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ranlib-16"
       - "/home/blondie/.pyenv/shims/gcc-ranlib-16"
       - "/home/blondie/.pyenv/bin/gcc-ranlib-16"
@@ -893,7 +975,9 @@ events:
       - "/usr/bin/site_perl/gcc-ranlib-16"
       - "/usr/bin/vendor_perl/gcc-ranlib-16"
       - "/usr/bin/core_perl/gcc-ranlib-16"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ranlib-16"
       - "/usr/bin/gcc-ranlib16"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ranlib16"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ranlib16"
       - "/home/blondie/.pyenv/shims/gcc-ranlib16"
       - "/home/blondie/.pyenv/bin/gcc-ranlib16"
@@ -904,9 +988,11 @@ events:
       - "/usr/bin/site_perl/gcc-ranlib16"
       - "/usr/bin/vendor_perl/gcc-ranlib16"
       - "/usr/bin/core_perl/gcc-ranlib16"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ranlib16"
     found: "/usr/bin/gcc-ranlib"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -918,6 +1004,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -951,6 +1038,7 @@ events:
     found: "/usr/bin/c++"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -962,6 +1050,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -989,6 +1078,7 @@ events:
     found: "/usr/share/cmake/Modules/CMakeCXXCompilerId.cpp.in"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -1000,6 +1090,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "message-v1"
     backtrace:
@@ -1020,7 +1111,7 @@ events:
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
       
       The CXX compiler identification is GNU, found in:
-        /home/blondie/dev/flappy_2/build/CMakeFiles/4.3.2/CompilerIdCXX/a.out
+        /home/blondie/dev/flappy/build/CMakeFiles/4.3.2/CompilerIdCXX/a.out
       
   -
     kind: "find-v1"
@@ -1046,6 +1137,7 @@ events:
       - "gcc-ar"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -1056,8 +1148,10 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     searched_directories:
       - "/usr/bin/gcc-ar-16.1"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ar-16.1"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ar-16.1"
       - "/home/blondie/.pyenv/shims/gcc-ar-16.1"
       - "/home/blondie/.pyenv/bin/gcc-ar-16.1"
@@ -1068,7 +1162,9 @@ events:
       - "/usr/bin/site_perl/gcc-ar-16.1"
       - "/usr/bin/vendor_perl/gcc-ar-16.1"
       - "/usr/bin/core_perl/gcc-ar-16.1"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ar-16.1"
       - "/usr/bin/gcc-ar-16"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ar-16"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ar-16"
       - "/home/blondie/.pyenv/shims/gcc-ar-16"
       - "/home/blondie/.pyenv/bin/gcc-ar-16"
@@ -1079,7 +1175,9 @@ events:
       - "/usr/bin/site_perl/gcc-ar-16"
       - "/usr/bin/vendor_perl/gcc-ar-16"
       - "/usr/bin/core_perl/gcc-ar-16"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ar-16"
       - "/usr/bin/gcc-ar16"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ar16"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ar16"
       - "/home/blondie/.pyenv/shims/gcc-ar16"
       - "/home/blondie/.pyenv/bin/gcc-ar16"
@@ -1090,9 +1188,11 @@ events:
       - "/usr/bin/site_perl/gcc-ar16"
       - "/usr/bin/vendor_perl/gcc-ar16"
       - "/usr/bin/core_perl/gcc-ar16"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ar16"
     found: "/usr/bin/gcc-ar"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -1104,6 +1204,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "find-v1"
     backtrace:
@@ -1128,6 +1229,7 @@ events:
       - "gcc-ranlib"
     candidate_directories:
       - "/usr/bin/"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/"
       - "/home/blondie/.pyenv/shims/"
       - "/home/blondie/.pyenv/bin/"
@@ -1138,8 +1240,10 @@ events:
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/"
     searched_directories:
       - "/usr/bin/gcc-ranlib-16.1"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ranlib-16.1"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ranlib-16.1"
       - "/home/blondie/.pyenv/shims/gcc-ranlib-16.1"
       - "/home/blondie/.pyenv/bin/gcc-ranlib-16.1"
@@ -1150,7 +1254,9 @@ events:
       - "/usr/bin/site_perl/gcc-ranlib-16.1"
       - "/usr/bin/vendor_perl/gcc-ranlib-16.1"
       - "/usr/bin/core_perl/gcc-ranlib-16.1"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ranlib-16.1"
       - "/usr/bin/gcc-ranlib-16"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ranlib-16"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ranlib-16"
       - "/home/blondie/.pyenv/shims/gcc-ranlib-16"
       - "/home/blondie/.pyenv/bin/gcc-ranlib-16"
@@ -1161,7 +1267,9 @@ events:
       - "/usr/bin/site_perl/gcc-ranlib-16"
       - "/usr/bin/vendor_perl/gcc-ranlib-16"
       - "/usr/bin/core_perl/gcc-ranlib-16"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ranlib-16"
       - "/usr/bin/gcc-ranlib16"
+      - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/gcc-ranlib16"
       - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims/gcc-ranlib16"
       - "/home/blondie/.pyenv/shims/gcc-ranlib16"
       - "/home/blondie/.pyenv/bin/gcc-ranlib16"
@@ -1172,9 +1280,11 @@ events:
       - "/usr/bin/site_perl/gcc-ranlib16"
       - "/usr/bin/vendor_perl/gcc-ranlib16"
       - "/usr/bin/core_perl/gcc-ranlib16"
+      - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64/gcc-ranlib16"
     found: "/usr/bin/gcc-ranlib"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -1186,6 +1296,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
   -
     kind: "try_compile-v1"
     backtrace:
@@ -1195,8 +1306,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-i8tuUh"
-      binary: "/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-i8tuUh"
+      source: "/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-UVgLlk"
+      binary: "/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-UVgLlk"
     cmakeVariables:
       CMAKE_CXX_STDLIB_MODULES_JSON: ""
       CMAKE_C_FLAGS: ""
@@ -1206,13 +1317,13 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-i8tuUh'
+        Change Dir: '/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-UVgLlk'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_b4de1/fast
-        /usr/bin/make  -f CMakeFiles/cmTC_b4de1.dir/build.make CMakeFiles/cmTC_b4de1.dir/build
-        make[1]: Entering directory '/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-i8tuUh'
-        Building C object CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o
-        /usr/bin/cc   -v -o CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_0d054/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_0d054.dir/build.make CMakeFiles/cmTC_0d054.dir/build
+        make[1]: Entering directory '/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-UVgLlk'
+        Building C object CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o
+        /usr/bin/cc   -v -o CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c
         Using built-in specs.
         COLLECT_GCC=/usr/bin/cc
         Target: x86_64-pc-linux-gnu
@@ -1220,8 +1331,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 16.1.1 20260430 (GCC) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b4de1.dir/'
-         /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/cc1 -quiet -v /usr/share/cmake/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_b4de1.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/ccVqa9J0.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0d054.dir/'
+         /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/cc1 -quiet -v /usr/share/cmake/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_0d054.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/ccuLLpfy.s
         GNU C23 (GCC) version 16.1.1 20260430 (x86_64-pc-linux-gnu)
         	compiled by GNU C version 16.1.1 20260430, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.4.1, isl version isl-0.27-GMP
         
@@ -1235,14 +1346,14 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: d640c2d0cc84ebd71ee43ed7e2df63fb
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b4de1.dir/'
-         as -v --64 -o CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o /tmp/ccVqa9J0.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0d054.dir/'
+         as -v --64 -o CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o /tmp/ccuLLpfy.s
         GNU assembler version 2.46.0 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.46.0
         COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.'
-        Linking C executable cmTC_b4de1
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b4de1.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_0d054
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0d054.dir/link.txt --verbose=1
         Using built-in specs.
         COLLECT_GCC=/usr/bin/cc
         COLLECT_LTO_WRAPPER=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper
@@ -1253,14 +1364,14 @@ events:
         gcc version 16.1.1 20260430 (GCC) 
         COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_b4de1' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_b4de1.'
-         /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccFwq2SX.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_b4de1 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o -lgcc -lgcc_s_asneeded -latomic_asneeded -lc -lgcc -lgcc_s_asneeded /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_0d054' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_0d054.'
+         /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cckH7APd.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_0d054 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o -lgcc -lgcc_s_asneeded -latomic_asneeded -lc -lgcc -lgcc_s_asneeded /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o
         collect2 version 16.1.1 20260430
-        /usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccFwq2SX.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_b4de1 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o -lgcc -lgcc_s_asneeded -latomic_asneeded -lc -lgcc -lgcc_s_asneeded /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o
+        /usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cckH7APd.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_0d054 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o -lgcc -lgcc_s_asneeded -latomic_asneeded -lc -lgcc -lgcc_s_asneeded /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o
         GNU ld (GNU Binutils) 2.46.0
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_b4de1' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_b4de1.'
-        /usr/bin/cc -v -Wl,-v CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o -o cmTC_b4de1
-        make[1]: Leaving directory '/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-i8tuUh'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_0d054' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_0d054.'
+        /usr/bin/cc -v -Wl,-v CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o -o cmTC_0d054
+        make[1]: Leaving directory '/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-UVgLlk'
         
       exitCode: 0
   -
@@ -1293,13 +1404,13 @@ events:
       Parsed C implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-i8tuUh']
+        ignore line: [Change Dir: '/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-UVgLlk']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_b4de1/fast]
-        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_b4de1.dir/build.make CMakeFiles/cmTC_b4de1.dir/build]
-        ignore line: [make[1]: Entering directory '/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-i8tuUh']
-        ignore line: [Building C object CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o]
-        ignore line: [/usr/bin/cc   -v -o CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_0d054/fast]
+        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_0d054.dir/build.make CMakeFiles/cmTC_0d054.dir/build]
+        ignore line: [make[1]: Entering directory '/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-UVgLlk']
+        ignore line: [Building C object CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/cc   -v -o CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/cc]
         ignore line: [Target: x86_64-pc-linux-gnu]
@@ -1307,8 +1418,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 16.1.1 20260430 (GCC) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b4de1.dir/']
-        ignore line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/cc1 -quiet -v /usr/share/cmake/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_b4de1.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/ccVqa9J0.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0d054.dir/']
+        ignore line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/cc1 -quiet -v /usr/share/cmake/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_0d054.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/ccuLLpfy.s]
         ignore line: [GNU C23 (GCC) version 16.1.1 20260430 (x86_64-pc-linux-gnu)]
         ignore line: [	compiled by GNU C version 16.1.1 20260430  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.4.1  isl version isl-0.27-GMP]
         ignore line: []
@@ -1322,14 +1433,14 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: d640c2d0cc84ebd71ee43ed7e2df63fb]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b4de1.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o /tmp/ccVqa9J0.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0d054.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o /tmp/ccuLLpfy.s]
         ignore line: [GNU assembler version 2.46.0 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.46.0]
         ignore line: [COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.']
-        ignore line: [Linking C executable cmTC_b4de1]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b4de1.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_0d054]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0d054.dir/link.txt --verbose=1]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/cc]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper]
@@ -1340,13 +1451,13 @@ events:
         ignore line: [gcc version 16.1.1 20260430 (GCC) ]
         ignore line: [COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_b4de1' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_b4de1.']
-        link line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccFwq2SX.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_b4de1 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o -lgcc -lgcc_s_asneeded -latomic_asneeded -lc -lgcc -lgcc_s_asneeded /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_0d054' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_0d054.']
+        link line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cckH7APd.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_0d054 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o -lgcc -lgcc_s_asneeded -latomic_asneeded -lc -lgcc -lgcc_s_asneeded /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccFwq2SX.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cckH7APd.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s_asneeded] ==> ignore
           arg [-plugin-opt=-pass-through=-latomic_asneeded] ==> ignore
@@ -1362,7 +1473,7 @@ events:
           arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
           arg [-pie] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_b4de1] ==> ignore
+          arg [cmTC_0d054] ==> ignore
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o]
@@ -1374,7 +1485,7 @@ events:
           arg [-L/lib] ==> dir [/lib]
           arg [-L/usr/lib] ==> dir [/usr/lib]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o] ==> ignore
           arg [-lgcc] ==> lib [gcc]
           arg [-lgcc_s_asneeded] ==> lib [gcc_s_asneeded]
           arg [-latomic_asneeded] ==> lib [atomic_asneeded]
@@ -1384,7 +1495,7 @@ events:
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o]
         ignore line: [collect2 version 16.1.1 20260430]
-        ignore line: [/usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccFwq2SX.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_b4de1 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_b4de1.dir/CMakeCCompilerABI.c.o -lgcc -lgcc_s_asneeded -latomic_asneeded -lc -lgcc -lgcc_s_asneeded /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o]
+        ignore line: [/usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cckH7APd.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_0d054 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_0d054.dir/CMakeCCompilerABI.c.o -lgcc -lgcc_s_asneeded -latomic_asneeded -lc -lgcc -lgcc_s_asneeded /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o]
         linker tool for 'C': /usr/bin/ld
         collapse obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o] ==> [/usr/lib/Scrt1.o]
         collapse obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o] ==> [/usr/lib/crti.o]
@@ -1421,8 +1532,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-b7aLKx"
-      binary: "/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-b7aLKx"
+      source: "/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-ZWIMh6"
+      binary: "/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-ZWIMh6"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -1433,13 +1544,13 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-b7aLKx'
+        Change Dir: '/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-ZWIMh6'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_649fb/fast
-        /usr/bin/make  -f CMakeFiles/cmTC_649fb.dir/build.make CMakeFiles/cmTC_649fb.dir/build
-        make[1]: Entering directory '/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-b7aLKx'
-        Building CXX object CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/c++   -v -o CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_4d1b4/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_4d1b4.dir/build.make CMakeFiles/cmTC_4d1b4.dir/build
+        make[1]: Entering directory '/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-ZWIMh6'
+        Building CXX object CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/c++   -v -o CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         Target: x86_64-pc-linux-gnu
@@ -1447,8 +1558,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 16.1.1 20260430 (GCC) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_649fb.dir/'
-         /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_649fb.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/ccmJgx1z.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_4d1b4.dir/'
+         /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_4d1b4.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/cc3FjJe7.s
         GNU C++20 (GCC) version 16.1.1 20260430 (x86_64-pc-linux-gnu)
         	compiled by GNU C version 16.1.1 20260430, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.4.1, isl version isl-0.27-GMP
         
@@ -1465,14 +1576,14 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: d47d0c990a24bc0dbaf3bd00656bd5f3
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_649fb.dir/'
-         as -v --64 -o CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccmJgx1z.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_4d1b4.dir/'
+         as -v --64 -o CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o /tmp/cc3FjJe7.s
         GNU assembler version 2.46.0 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.46.0
         COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_649fb
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_649fb.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_4d1b4
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4d1b4.dir/link.txt --verbose=1
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         COLLECT_LTO_WRAPPER=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper
@@ -1483,14 +1594,14 @@ events:
         gcc version 16.1.1 20260430 (GCC) 
         COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_649fb' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_649fb.'
-         /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRhKP6v.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_649fb /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_4d1b4' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_4d1b4.'
+         /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccR962h7.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_4d1b4 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o
         collect2 version 16.1.1 20260430
-        /usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRhKP6v.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_649fb /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o
+        /usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccR962h7.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_4d1b4 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o
         GNU ld (GNU Binutils) 2.46.0
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_649fb' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_649fb.'
-        /usr/bin/c++ -v -Wl,-v CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_649fb
-        make[1]: Leaving directory '/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-b7aLKx'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_4d1b4' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_4d1b4.'
+        /usr/bin/c++ -v -Wl,-v CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_4d1b4
+        make[1]: Leaving directory '/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-ZWIMh6'
         
       exitCode: 0
   -
@@ -1529,13 +1640,13 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-b7aLKx']
+        ignore line: [Change Dir: '/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-ZWIMh6']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_649fb/fast]
-        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_649fb.dir/build.make CMakeFiles/cmTC_649fb.dir/build]
-        ignore line: [make[1]: Entering directory '/home/blondie/dev/flappy_2/build/CMakeFiles/CMakeScratch/TryCompile-b7aLKx']
-        ignore line: [Building CXX object CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/c++   -v -o CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_4d1b4/fast]
+        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_4d1b4.dir/build.make CMakeFiles/cmTC_4d1b4.dir/build]
+        ignore line: [make[1]: Entering directory '/home/blondie/dev/flappy/build/CMakeFiles/CMakeScratch/TryCompile-ZWIMh6']
+        ignore line: [Building CXX object CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/c++   -v -o CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [Target: x86_64-pc-linux-gnu]
@@ -1543,8 +1654,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 16.1.1 20260430 (GCC) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_649fb.dir/']
-        ignore line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_649fb.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/ccmJgx1z.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_4d1b4.dir/']
+        ignore line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_4d1b4.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/cc3FjJe7.s]
         ignore line: [GNU C++20 (GCC) version 16.1.1 20260430 (x86_64-pc-linux-gnu)]
         ignore line: [	compiled by GNU C version 16.1.1 20260430  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.4.1  isl version isl-0.27-GMP]
         ignore line: []
@@ -1561,14 +1672,14 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: d47d0c990a24bc0dbaf3bd00656bd5f3]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_649fb.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccmJgx1z.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_4d1b4.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o /tmp/cc3FjJe7.s]
         ignore line: [GNU assembler version 2.46.0 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.46.0]
         ignore line: [COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_649fb]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_649fb.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_4d1b4]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4d1b4.dir/link.txt --verbose=1]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper]
@@ -1579,13 +1690,13 @@ events:
         ignore line: [gcc version 16.1.1 20260430 (GCC) ]
         ignore line: [COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_649fb' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_649fb.']
-        link line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRhKP6v.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_649fb /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_4d1b4' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_4d1b4.']
+        link line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccR962h7.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_4d1b4 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccRhKP6v.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccR962h7.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-latomic_asneeded] ==> ignore
@@ -1601,7 +1712,7 @@ events:
           arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
           arg [-pie] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_649fb] ==> ignore
+          arg [cmTC_4d1b4] ==> ignore
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o]
@@ -1613,7 +1724,7 @@ events:
           arg [-L/lib] ==> dir [/lib]
           arg [-L/usr/lib] ==> dir [/usr/lib]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lstdc++] ==> lib [stdc++]
           arg [-lm] ==> lib [m]
           arg [-lgcc_s] ==> lib [gcc_s]
@@ -1625,7 +1736,7 @@ events:
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o]
         ignore line: [collect2 version 16.1.1 20260430]
-        ignore line: [/usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRhKP6v.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_649fb /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_649fb.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o]
+        ignore line: [/usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccR962h7.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_4d1b4 /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_4d1b4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crtn.o]
         linker tool for 'CXX': /usr/bin/ld
         collapse obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/Scrt1.o] ==> [/usr/lib/Scrt1.o]
         collapse obj [/usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib/crti.o] ==> [/usr/lib/crti.o]
@@ -1692,19 +1803,35 @@ events:
         CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
     candidates:
       -
-        path: "/home/blondie/dev/flappy_2/build/CMakeFiles/pkgRedirects/raylibConfig.cmake"
+        path: "/home/blondie/dev/flappy/build/CMakeFiles/pkgRedirects/raylibConfig.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/blondie/dev/flappy_2/build/CMakeFiles/pkgRedirects/raylib-config.cmake"
+        path: "/home/blondie/dev/flappy/build/CMakeFiles/pkgRedirects/raylib-config.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/blondie/dev/flappy_2/build/CMakeFiles/pkgRedirects/lib/cps/raylib.cps"
+        path: "/home/blondie/dev/flappy/build/CMakeFiles/pkgRedirects/lib/cps/raylib.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/blondie/dev/flappy_2/build/CMakeFiles/pkgRedirects/share/cps/raylib.cps"
+        path: "/home/blondie/dev/flappy/build/CMakeFiles/pkgRedirects/share/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/raylibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/raylib-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/lib/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/share/cps/raylib.cps"
         mode: "cps"
         reason: "no_exist"
       -
@@ -1797,6 +1924,7 @@ events:
       version: "6.0.0"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -1808,6 +1936,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1857,19 +1986,35 @@ events:
         CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
     candidates:
       -
-        path: "/home/blondie/dev/flappy_2/build/CMakeFiles/pkgRedirects/box2dConfig.cmake"
+        path: "/home/blondie/dev/flappy/build/CMakeFiles/pkgRedirects/box2dConfig.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/blondie/dev/flappy_2/build/CMakeFiles/pkgRedirects/box2d-config.cmake"
+        path: "/home/blondie/dev/flappy/build/CMakeFiles/pkgRedirects/box2d-config.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/blondie/dev/flappy_2/build/CMakeFiles/pkgRedirects/lib/cps/box2d.cps"
+        path: "/home/blondie/dev/flappy/build/CMakeFiles/pkgRedirects/lib/cps/box2d.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/blondie/dev/flappy_2/build/CMakeFiles/pkgRedirects/share/cps/box2d.cps"
+        path: "/home/blondie/dev/flappy/build/CMakeFiles/pkgRedirects/share/cps/box2d.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/box2dConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/box2d-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/lib/cps/box2d.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL/share/cps/box2d.cps"
         mode: "cps"
         reason: "no_exist"
       -
@@ -1958,6 +2103,7 @@ events:
       version: "3.1.1"
     search_context:
       ENV{PATH}:
+        - "/home/blondie/.codex/tmp/arg0/codex-arg0OEraTL"
         - "/usr/share/pyenv/plugins/pyenv-virtualenv/shims"
         - "/home/blondie/.pyenv/shims"
         - "/home/blondie/.pyenv/bin"
@@ -1969,6 +2115,7 @@ events:
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
         - "/usr/bin/core_perl"
+        - "/home/blondie/.vscode-oss/extensions/openai.chatgpt-26.506.31421-linux-x64/bin/linux-x86_64"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
