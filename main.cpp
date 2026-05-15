@@ -89,6 +89,7 @@ int main()
     const float obstacleSpawnLead = 520.0f;
     const float pickupHeartPixelSize = 4.0f;
     const float gameOverMotionDuration = 1.0f;
+    const float gameOverRestartDelay = 0.5f;
 
     const Color obstacleColor = {27, 115, 126, 255};
     const Color obstacleHighlightColor = {42, 151, 144, 255};
@@ -99,6 +100,7 @@ int main()
     int lives = 3;
     int obstaclesCreated = 0;
     float gameOverMotionTimer = 0.0f;
+    float gameOverRestartTimer = 0.0f;
 
     b2WorldId worldId = b2_nullWorldId;
 
@@ -488,6 +490,7 @@ int main()
     {
         state = GameState::GameOver;
         gameOverMotionTimer = gameOverMotionDuration;
+        gameOverRestartTimer = gameOverRestartDelay;
     };
 
     auto clampFishToSeaFloor = [&]()
@@ -577,6 +580,7 @@ int main()
         lives = 3;
         obstaclesCreated = 0;
         gameOverMotionTimer = 0.0f;
+        gameOverRestartTimer = 0.0f;
         restingFishRotation = 0.0f;
         fishRestingOnSeaFloor = false;
         fishY = screenHeight * 0.5f;
@@ -600,6 +604,11 @@ int main()
         }
         else if (state == GameState::GameOver)
         {
+            if (gameOverRestartTimer > 0.0f)
+            {
+                gameOverRestartTimer = std::max(0.0f, gameOverRestartTimer - dt);
+            }
+
             if (gameOverMotionTimer > 0.0f)
             {
                 const float motionDt = std::min(dt, gameOverMotionTimer);
@@ -617,7 +626,7 @@ int main()
                 }
             }
 
-            if (swimPressed)
+            if (swimPressed && gameOverRestartTimer <= 0.0f)
             {
                 resetGame();
             }
