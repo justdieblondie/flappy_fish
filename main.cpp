@@ -278,9 +278,9 @@ int main()
         createObstacleBoltBlocks(obstacle, gapBottom);
     };
 
-    auto syncObstacleBlocks = [&](Obstacle &obstacle)
+    auto syncObstacleBlocks = [&](Obstacle &obstacle, float speed)
     {
-        const float speed = currentObstacleSpeed();
+        const float speedMeters = ToMeters(speed);
 
         for (ObstacleBlock &block : obstacle.blocks)
         {
@@ -290,12 +290,12 @@ int main()
                     block.body,
                     {ToMeters(obstacle.x + block.localX), ToMeters(block.localY)},
                     b2MakeRot(0.0f));
-                b2Body_SetLinearVelocity(block.body, {-ToMeters(speed), 0.0f});
+                b2Body_SetLinearVelocity(block.body, {-speedMeters, 0.0f});
             }
         }
     };
 
-    auto releaseObstacleBlock = [&](ObstacleBlock &block, float hitX, float hitY, float impactSpeed)
+    auto releaseObstacleBlock = [&](ObstacleBlock &block, float hitX, float hitY, float impactSpeed, float obstacleSpeed)
     {
         if (block.released || !b2Body_IsValid(block.body))
         {
@@ -325,7 +325,7 @@ int main()
         const float kick = std::clamp(impactSpeed / 105.0f, 2.2f, 6.2f);
         b2Body_SetLinearVelocity(
             block.body,
-            {-ToMeters(currentObstacleSpeed()) + dx * kick, ToMeters(fishVelocity) + dy * kick - 0.8f});
+            {-ToMeters(obstacleSpeed) + dx * kick, ToMeters(fishVelocity) + dy * kick - 0.8f});
         b2Body_SetAngularVelocity(block.body, static_cast<float>(GetRandomValue(-900, 900)) / 100.0f);
     };
 
@@ -337,7 +337,7 @@ int main()
         return closeX && closeY;
     };
 
-    auto releaseDisconnectedObstacleBlocks = [&](Obstacle &obstacle, float hitX, float hitY, float impactSpeed)
+    auto releaseDisconnectedObstacleBlocks = [&](Obstacle &obstacle, float hitX, float hitY, float impactSpeed, float obstacleSpeed)
     {
         const int blockCount = static_cast<int>(obstacle.blocks.size());
         std::vector<bool> connected(blockCount, false);
@@ -413,17 +413,18 @@ int main()
             ObstacleBlock &block = obstacle.blocks[i];
             if (!block.released && b2Body_IsValid(block.body) && !connected[i])
             {
-                releaseObstacleBlock(block, hitX, hitY, impactSpeed * 0.72f);
+                releaseObstacleBlock(block, hitX, hitY, impactSpeed * 0.72f, obstacleSpeed);
             }
         }
     };
 
-    auto damageObstacle = [&](Obstacle &obstacle, Rectangle fishCollider)
+    auto damageObstacle = [&](Obstacle &obstacle, Rectangle fishCollider, float obstacleSpeed)
     {
         const float centerX = fishCollider.x + fishCollider.width * 0.5f;
         const float centerY = fishCollider.y + fishCollider.height * 0.5f;
-        const float impactSpeed = std::sqrt(currentObstacleSpeed() * currentObstacleSpeed() + fishVelocity * fishVelocity);
+        const float impactSpeed = std::sqrt(obstacleSpeed * obstacleSpeed + fishVelocity * fishVelocity);
         const float damageRadius = std::clamp(impactSpeed * 0.095f, obstacleBlockSize * 2.0f, obstacleBlockSize * 6.5f);
+        const float damageRadiusSquared = damageRadius * damageRadius;
         bool releasedAnyBlock = false;
 
         for (ObstacleBlock &block : obstacle.blocks)
@@ -440,18 +441,18 @@ int main()
             const float closestY = std::clamp(blockY, fishCollider.y, fishCollider.y + fishCollider.height);
             const float dx = blockX - closestX;
             const float dy = blockY - closestY;
-            const float distance = std::sqrt(dx * dx + dy * dy);
+            const float distanceSquared = dx * dx + dy * dy;
 
-            if (distance <= damageRadius)
+            if (distanceSquared <= damageRadiusSquared)
             {
-                releaseObstacleBlock(block, centerX, centerY, impactSpeed);
+                releaseObstacleBlock(block, centerX, centerY, impactSpeed, obstacleSpeed);
                 releasedAnyBlock = true;
             }
         }
 
         if (releasedAnyBlock)
         {
-            releaseDisconnectedObstacleBlocks(obstacle, centerX, centerY, impactSpeed);
+            releaseDisconnectedObstacleBlocks(obstacle, centerX, centerY, impactSpeed, obstacleSpeed);
         }
     };
 
@@ -509,21 +510,57 @@ int main()
         }
     };
 
-    auto advanceWorldObjects = [&](float stepDt)
+    auto advanceWorldObjects = [&](float stepDt, float speed)
     {
         for (Obstacle &obstacle : obstacles)
         {
-            obstacle.x -= currentObstacleSpeed() * stepDt;
-            syncObstacleBlocks(obstacle);
+            obstacle.x -= speed * stepDt;
+            syncObstacleBlocks(obstacle, speed);
         }
 
         for (HeartPickup &heart : heartPickups)
         {
             if (!heart.collected)
             {
-                heart.x -= currentObstacleSpeed() * stepDt;
+                heart.x -= speed * stepDt;
             }
         }
+    };
+
+    auto fishOverlapsObstacleX = [&](Rectangle fishCollider, const Obstacle &obstacle)
+    {
+        return fishCollider.x + fishCollider.width >= obstacle.x &&
+               fishCollider.x <= obstacle.x + obstacleWidth;
+    };
+
+    auto fishTouchesObstacle = [&](Rectangle fishCollider, const Obstacle &obstacle)
+    {
+        if (!fishOverlapsObstacleX(fishCollider, obstacle))
+        {
+            return false;
+        }
+
+        for (const ObstacleBlock &block : obstacle.blocks)
+        {
+            if (block.released || !b2Body_IsValid(block.body))
+            {
+                continue;
+            }
+
+            const b2Vec2 position = b2Body_GetPosition(block.body);
+            Rectangle blockCollider = {
+                ToPixels(position.x) - block.width * 0.5f,
+                ToPixels(position.y) - block.height * 0.5f,
+                block.width,
+                block.height};
+
+            if (CheckCollisionRecs(fishCollider, blockCollider))
+            {
+                return true;
+            }
+        }
+
+        return false;
     };
 
     auto obstacleCanBeRemoved = [&](const Obstacle &obstacle)
@@ -612,10 +649,31 @@ int main()
             if (gameOverMotionTimer > 0.0f)
             {
                 const float motionDt = std::min(dt, gameOverMotionTimer);
+                const float obstacleSpeed = currentObstacleSpeed();
                 fishVelocity += gravity * motionDt;
                 fishY += fishVelocity * motionDt;
                 clampFishToSeaFloor();
-                advanceWorldObjects(motionDt);
+                advanceWorldObjects(motionDt, obstacleSpeed);
+
+                Rectangle fishCollider = {
+                    fishX - fishCollisionWidth * 0.5f,
+                    fishY - fishCollisionHeight * 0.5f,
+                    fishCollisionWidth,
+                    fishCollisionHeight};
+
+                for (Obstacle &obstacle : obstacles)
+                {
+                    if (fishTouchesObstacle(fishCollider, obstacle))
+                    {
+                        obstacle.touchingFish = true;
+                        damageObstacle(obstacle, fishCollider, obstacleSpeed);
+                    }
+                    else
+                    {
+                        obstacle.touchingFish = false;
+                    }
+                }
+
                 b2World_Step(worldId, motionDt, 4);
                 gameOverMotionTimer -= motionDt;
 
@@ -653,33 +711,14 @@ int main()
                 clampFishToSeaFloor();
             }
 
+            const float obstacleSpeed = currentObstacleSpeed();
+
             for (Obstacle &obstacle : obstacles)
             {
-                obstacle.x -= currentObstacleSpeed() * dt;
-                syncObstacleBlocks(obstacle);
+                obstacle.x -= obstacleSpeed * dt;
+                syncObstacleBlocks(obstacle, obstacleSpeed);
 
-                bool touchedObstacle = false;
-                for (const ObstacleBlock &block : obstacle.blocks)
-                {
-                    if (block.released || !b2Body_IsValid(block.body))
-                    {
-                        continue;
-                    }
-
-                    const b2Vec2 position = b2Body_GetPosition(block.body);
-                    Rectangle blockCollider = {
-                        ToPixels(position.x) - block.width * 0.5f,
-                        ToPixels(position.y) - block.height * 0.5f,
-                        block.width,
-                        block.height};
-
-                    if (CheckCollisionRecs(fishCollider, blockCollider))
-                    {
-                        touchedObstacle = true;
-                        break;
-                    }
-                }
-
+                const bool touchedObstacle = fishTouchesObstacle(fishCollider, obstacle);
                 if (touchedObstacle)
                 {
                     if (!obstacle.lifeTaken)
@@ -693,7 +732,7 @@ int main()
                     }
 
                     obstacle.touchingFish = true;
-                    damageObstacle(obstacle, fishCollider);
+                    damageObstacle(obstacle, fishCollider, obstacleSpeed);
                 }
                 else
                 {
@@ -715,7 +754,7 @@ int main()
                     continue;
                 }
 
-                heart.x -= currentObstacleSpeed() * dt;
+                heart.x -= obstacleSpeed * dt;
                 Rectangle heartCollider = {
                     heart.x,
                     heart.y,
@@ -725,7 +764,7 @@ int main()
                 if (CheckCollisionRecs(fishCollider, heartCollider))
                 {
                     heart.collected = true;
-                    lives+=1;
+                    lives += 1;
                 }
             }
 
@@ -766,9 +805,20 @@ int main()
                 const b2Vec2 position = b2Body_GetPosition(block.body);
                 const b2Rot rotation = b2Body_GetRotation(block.body);
                 const float angle = b2Rot_GetAngle(rotation) * RAD2DEG;
+                const float blockX = ToPixels(position.x);
+                const float blockY = ToPixels(position.y);
+
+                if (blockX + block.width * 0.5f < 0.0f ||
+                    blockX - block.width * 0.5f > screenWidth ||
+                    blockY + block.height * 0.5f < 0.0f ||
+                    blockY - block.height * 0.5f > screenHeight)
+                {
+                    continue;
+                }
+
                 Rectangle rectangle = {
-                    ToPixels(position.x),
-                    ToPixels(position.y),
+                    blockX,
+                    blockY,
                     block.width,
                     block.height};
                 Vector2 origin = {block.width * 0.5f, block.height * 0.5f};
@@ -806,7 +856,8 @@ int main()
             DrawCircle(static_cast<int>(fishX + 18.0f), static_cast<int>(fishY - 6.0f), 5.0f, BLACK);
         }
 
-        DrawText(TextFormat("%d", score), screenWidth / 2 - MeasureText(TextFormat("%d", score), 56) / 2, 28, 56, WHITE);
+        const char *scoreText = TextFormat("%d", score);
+        DrawText(scoreText, screenWidth / 2 - MeasureText(scoreText, 56) / 2, 28, 56, WHITE);
         const char *recordText = TextFormat("Record: %d", record);
         DrawText(recordText, screenWidth - MeasureText(recordText, 24) - 18, 18, 24, DARKBLUE);
 
