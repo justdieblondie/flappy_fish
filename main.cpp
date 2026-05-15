@@ -3,6 +3,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <deque>
+#include <string>
 #include <vector>
 
 struct ObstacleBlock
@@ -14,6 +16,7 @@ struct ObstacleBlock
     float height = 0.0f;
     Color color = WHITE;
     bool released = false;
+    float syncedSpeed = -1.0f;
 };
 
 struct Obstacle
@@ -33,12 +36,12 @@ struct HeartPickup
     bool collected;
 };
 
-float ToMeters(float pixels)
+constexpr float ToMeters(float pixels)
 {
     return pixels / 40.0f;
 }
 
-float ToPixels(float meters)
+constexpr float ToPixels(float meters)
 {
     return meters * 40.0f;
 }
@@ -49,8 +52,8 @@ int main()
     const int screenHeight = 600;
     const float seaFloorY = 548.0f;
 
-    InitWindow(screenWidth, screenHeight, "Flappy Fish v2.0");
-    SetTargetFPS(120);
+    InitWindow(screenWidth, screenHeight, "Flappy Fish 2.0");
+    SetTargetFPS(90);
 
     Texture2D fishTexture = LoadTexture("assets/fish.png");
     if (fishTexture.id > 0)
@@ -66,7 +69,7 @@ int main()
     };
 
     GameState state = GameState::Start;
-    std::vector<Obstacle> obstacles;
+    std::deque<Obstacle> obstacles;
     std::vector<HeartPickup> heartPickups;
 
     const float fishX = 160.0f;
@@ -90,6 +93,9 @@ int main()
     const float pickupHeartPixelSize = 4.0f;
     const float gameOverMotionDuration = 1.0f;
     const float gameOverRestartDelay = 0.5f;
+    const int defaultLives = 3;
+    const int extraLivesCodeBonus = 10;
+    const std::string extraLivesCode = "wikagra";
 
     const Color obstacleColor = {27, 115, 126, 255};
     const Color obstacleHighlightColor = {42, 151, 144, 255};
@@ -97,10 +103,12 @@ int main()
 
     int score = 0;
     int record = 0;
-    int lives = 3;
+    int lives = defaultLives;
     int obstaclesCreated = 0;
+    int nextGameLivesOverride = 0;
     float gameOverMotionTimer = 0.0f;
     float gameOverRestartTimer = 0.0f;
+    std::string extraLivesCodeProgress;
 
     b2WorldId worldId = b2_nullWorldId;
 
@@ -142,6 +150,40 @@ int main()
         return std::max(baseObstacleSpacing - difficultyLevel() * 18.0f, 205.0f);
     };
 
+    auto updateExtraLivesCode = [&]()
+    {
+        int key = GetCharPressed();
+        while (key > 0)
+        {
+            if (key >= 'A' && key <= 'Z')
+            {
+                key += 'a' - 'A';
+            }
+
+            if (key >= 'a' && key <= 'z')
+            {
+                extraLivesCodeProgress.push_back(static_cast<char>(key));
+                if (extraLivesCodeProgress.size() > extraLivesCode.size())
+                {
+                    extraLivesCodeProgress.erase(0, extraLivesCodeProgress.size() - extraLivesCode.size());
+                }
+
+                if (extraLivesCodeProgress == extraLivesCode)
+                {
+                    lives += extraLivesCodeBonus;
+                    nextGameLivesOverride = lives;
+                    extraLivesCodeProgress.clear();
+                }
+            }
+            else
+            {
+                extraLivesCodeProgress.clear();
+            }
+
+            key = GetCharPressed();
+        }
+    };
+
     auto freezePhysics = [&]()
     {
         fishVelocity = 0.0f;
@@ -162,7 +204,7 @@ int main()
 
     auto drawPixelHeart = [](float x, float y, float pixelSize, Color color)
     {
-        const char *rows[] = {
+        static constexpr char rows[6][8] = {
             "0110110",
             "1111111",
             "1111111",
@@ -264,10 +306,59 @@ int main()
         }
     };
 
+    auto countObstacleRectBlocks = [&](float height)
+    {
+        if (height <= 0.0f)
+        {
+            return 0;
+        }
+
+        const int columns = static_cast<int>(std::ceil(obstacleWidth / obstacleBlockSize));
+        const int rows = static_cast<int>(std::ceil(height / obstacleBlockSize));
+        return columns * rows;
+    };
+
+    auto countObstacleBoltBlocks = [&]()
+    {
+        const float radius = 10.0f;
+        const float centerX = obstacleWidth * 0.5f;
+        const float centerY = 0.0f;
+        const float step = obstacleBlockSize * 0.5f;
+        int blockCount = 0;
+
+        for (float y = centerY - radius; y <= centerY + radius; y += step)
+        {
+            for (float x = centerX - radius; x <= centerX + radius; x += step)
+            {
+                const float dx = x - centerX;
+                const float dy = y - centerY;
+
+                if (dx * dx + dy * dy <= radius * radius)
+                {
+                    blockCount += 1;
+                }
+            }
+        }
+
+        return blockCount;
+    };
+
+    const int obstacleBoltBlockCount = countObstacleBoltBlocks();
+
+    auto estimateObstacleBlockCount = [&](const Obstacle &obstacle)
+    {
+        const float gapTop = obstacle.gapY - obstacleGap * 0.5f;
+        const float gapBottom = obstacle.gapY + obstacleGap * 0.5f;
+        return countObstacleRectBlocks(gapTop) +
+               countObstacleRectBlocks(seaFloorY - gapBottom) +
+               obstacleBoltBlockCount * 2;
+    };
+
     auto rebuildObstacleBlocks = [&](Obstacle &obstacle)
     {
         destroyObstacleBodies(obstacle);
         obstacle.blocks.clear();
+        obstacle.blocks.reserve(estimateObstacleBlockCount(obstacle));
 
         const float gapTop = obstacle.gapY - obstacleGap * 0.5f;
         const float gapBottom = obstacle.gapY + obstacleGap * 0.5f;
@@ -290,7 +381,11 @@ int main()
                     block.body,
                     {ToMeters(obstacle.x + block.localX), ToMeters(block.localY)},
                     b2MakeRot(0.0f));
-                b2Body_SetLinearVelocity(block.body, {-speedMeters, 0.0f});
+                if (block.syncedSpeed != speed)
+                {
+                    b2Body_SetLinearVelocity(block.body, {-speedMeters, 0.0f});
+                    block.syncedSpeed = speed;
+                }
             }
         }
     };
@@ -340,8 +435,42 @@ int main()
     auto releaseDisconnectedObstacleBlocks = [&](Obstacle &obstacle, float hitX, float hitY, float impactSpeed, float obstacleSpeed)
     {
         const int blockCount = static_cast<int>(obstacle.blocks.size());
-        std::vector<bool> connected(blockCount, false);
+        std::vector<char> connected(blockCount, false);
+        std::vector<char> active(blockCount, false);
         std::vector<int> stack;
+        stack.reserve(blockCount);
+
+        const float cellSize = obstacleBlockSize;
+        const int cellColumns = static_cast<int>(std::ceil(obstacleWidth / cellSize)) + 3;
+        const int cellRows = static_cast<int>(std::ceil(seaFloorY / cellSize)) + 3;
+        std::vector<int> cellHeads(cellColumns * cellRows, -1);
+        std::vector<int> nextInCell(blockCount, -1);
+
+        auto cellCoordinate = [&](float value, int limit)
+        {
+            return std::clamp(static_cast<int>(value / cellSize), 0, limit - 1);
+        };
+
+        auto cellIndex = [&](int cellX, int cellY)
+        {
+            return cellY * cellColumns + cellX;
+        };
+
+        for (int i = 0; i < blockCount; ++i)
+        {
+            const ObstacleBlock &block = obstacle.blocks[i];
+            if (block.released || !b2Body_IsValid(block.body))
+            {
+                continue;
+            }
+
+            active[i] = true;
+            const int cellX = cellCoordinate(block.localX, cellColumns);
+            const int cellY = cellCoordinate(block.localY, cellRows);
+            const int index = cellIndex(cellX, cellY);
+            nextInCell[i] = cellHeads[index];
+            cellHeads[index] = i;
+        }
 
         auto markConnectedToAnchor = [&](bool topSection)
         {
@@ -350,7 +479,7 @@ int main()
             for (int i = 0; i < blockCount; ++i)
             {
                 const ObstacleBlock &block = obstacle.blocks[i];
-                if (block.released || !b2Body_IsValid(block.body))
+                if (!active[i])
                 {
                     continue;
                 }
@@ -376,30 +505,34 @@ int main()
             {
                 const int current = stack.back();
                 stack.pop_back();
+                const ObstacleBlock &currentBlock = obstacle.blocks[current];
+                const int currentCellX = cellCoordinate(currentBlock.localX, cellColumns);
+                const int currentCellY = cellCoordinate(currentBlock.localY, cellRows);
 
-                for (int i = 0; i < blockCount; ++i)
+                for (int cellY = std::max(0, currentCellY - 2); cellY <= std::min(cellRows - 1, currentCellY + 2); ++cellY)
                 {
-                    if (connected[i])
+                    for (int cellX = std::max(0, currentCellX - 2); cellX <= std::min(cellColumns - 1, currentCellX + 2); ++cellX)
                     {
-                        continue;
-                    }
+                        for (int i = cellHeads[cellIndex(cellX, cellY)]; i != -1; i = nextInCell[i])
+                        {
+                            if (connected[i])
+                            {
+                                continue;
+                            }
 
-                    const ObstacleBlock &candidate = obstacle.blocks[i];
-                    if (candidate.released || !b2Body_IsValid(candidate.body))
-                    {
-                        continue;
-                    }
+                            const ObstacleBlock &candidate = obstacle.blocks[i];
+                            const bool isTopBlock = candidate.localY < obstacle.gapY;
+                            if (isTopBlock != topSection)
+                            {
+                                continue;
+                            }
 
-                    const bool isTopBlock = candidate.localY < obstacle.gapY;
-                    if (isTopBlock != topSection)
-                    {
-                        continue;
-                    }
-
-                    if (blocksTouch(obstacle.blocks[current], candidate))
-                    {
-                        connected[i] = true;
-                        stack.push_back(i);
+                            if (blocksTouch(currentBlock, candidate))
+                            {
+                                connected[i] = true;
+                                stack.push_back(i);
+                            }
+                        }
                     }
                 }
             }
@@ -418,7 +551,7 @@ int main()
         }
     };
 
-    auto damageObstacle = [&](Obstacle &obstacle, Rectangle fishCollider, float obstacleSpeed)
+    auto damageObstacle = [&](Obstacle &obstacle, const Rectangle &fishCollider, float obstacleSpeed)
     {
         const float centerX = fishCollider.x + fishCollider.width * 0.5f;
         const float centerY = fishCollider.y + fishCollider.height * 0.5f;
@@ -434,9 +567,8 @@ int main()
                 continue;
             }
 
-            const b2Vec2 position = b2Body_GetPosition(block.body);
-            const float blockX = ToPixels(position.x);
-            const float blockY = ToPixels(position.y);
+            const float blockX = obstacle.x + block.localX;
+            const float blockY = block.localY;
             const float closestX = std::clamp(blockX, fishCollider.x, fishCollider.x + fishCollider.width);
             const float closestY = std::clamp(blockY, fishCollider.y, fishCollider.y + fishCollider.height);
             const float dx = blockX - closestX;
@@ -527,13 +659,13 @@ int main()
         }
     };
 
-    auto fishOverlapsObstacleX = [&](Rectangle fishCollider, const Obstacle &obstacle)
+    auto fishOverlapsObstacleX = [&](const Rectangle &fishCollider, const Obstacle &obstacle)
     {
         return fishCollider.x + fishCollider.width >= obstacle.x &&
                fishCollider.x <= obstacle.x + obstacleWidth;
     };
 
-    auto fishTouchesObstacle = [&](Rectangle fishCollider, const Obstacle &obstacle)
+    auto fishTouchesObstacle = [&](const Rectangle &fishCollider, const Obstacle &obstacle)
     {
         if (!fishOverlapsObstacleX(fishCollider, obstacle))
         {
@@ -547,10 +679,9 @@ int main()
                 continue;
             }
 
-            const b2Vec2 position = b2Body_GetPosition(block.body);
             Rectangle blockCollider = {
-                ToPixels(position.x) - block.width * 0.5f,
-                ToPixels(position.y) - block.height * 0.5f,
+                obstacle.x + block.localX - block.width * 0.5f,
+                block.localY - block.height * 0.5f,
                 block.width,
                 block.height};
 
@@ -603,7 +734,7 @@ int main()
         while (!obstacles.empty() && obstacleCanBeRemoved(obstacles.front()))
         {
             destroyObstacleBodies(obstacles.front());
-            obstacles.erase(obstacles.begin());
+            obstacles.pop_front();
         }
     };
 
@@ -614,10 +745,12 @@ int main()
         obstacles.clear();
         heartPickups.clear();
         score = 0;
-        lives = 3;
+        lives = nextGameLivesOverride > 0 ? nextGameLivesOverride : defaultLives;
+        nextGameLivesOverride = 0;
         obstaclesCreated = 0;
         gameOverMotionTimer = 0.0f;
         gameOverRestartTimer = 0.0f;
+        extraLivesCodeProgress.clear();
         restingFishRotation = 0.0f;
         fishRestingOnSeaFloor = false;
         fishY = screenHeight * 0.5f;
@@ -634,6 +767,8 @@ int main()
 
         if (state == GameState::Start)
         {
+            updateExtraLivesCode();
+
             if (swimPressed)
             {
                 resetGame();
@@ -641,6 +776,8 @@ int main()
         }
         else if (state == GameState::GameOver)
         {
+            updateExtraLivesCode();
+
             if (gameOverRestartTimer > 0.0f)
             {
                 gameOverRestartTimer = std::max(0.0f, gameOverRestartTimer - dt);
@@ -788,7 +925,6 @@ int main()
         BeginDrawing();
         ClearBackground({77, 188, 219, 255});
 
-        DrawRectangle(0, 0, screenWidth, screenHeight, {77, 188, 219, 255});
         DrawCircle(120, 115, 42, {102, 211, 232, 80});
         DrawCircle(665, 170, 28, {124, 226, 238, 90});
         DrawCircle(500, 75, 18, {159, 236, 244, 85});
@@ -802,11 +938,18 @@ int main()
                     continue;
                 }
 
-                const b2Vec2 position = b2Body_GetPosition(block.body);
-                const b2Rot rotation = b2Body_GetRotation(block.body);
-                const float angle = b2Rot_GetAngle(rotation) * RAD2DEG;
-                const float blockX = ToPixels(position.x);
-                const float blockY = ToPixels(position.y);
+                float blockX = obstacle.x + block.localX;
+                float blockY = block.localY;
+                float angle = 0.0f;
+
+                if (block.released)
+                {
+                    const b2Vec2 position = b2Body_GetPosition(block.body);
+                    const b2Rot rotation = b2Body_GetRotation(block.body);
+                    blockX = ToPixels(position.x);
+                    blockY = ToPixels(position.y);
+                    angle = b2Rot_GetAngle(rotation) * RAD2DEG;
+                }
 
                 if (blockX + block.width * 0.5f < 0.0f ||
                     blockX - block.width * 0.5f > screenWidth ||
@@ -857,7 +1000,11 @@ int main()
         }
 
         const char *scoreText = TextFormat("%d", score);
-        DrawText(scoreText, screenWidth / 2 - MeasureText(scoreText, 56) / 2, 28, 56, WHITE);
+        if (state != GameState::GameOver)
+        {
+            DrawText(scoreText, screenWidth / 2 - MeasureText(scoreText, 56) / 2, 28, 56, WHITE);
+        }
+
         const char *recordText = TextFormat("Record: %d", record);
         DrawText(recordText, screenWidth - MeasureText(recordText, 24) - 18, 18, 24, DARKBLUE);
 
@@ -886,9 +1033,11 @@ int main()
         {
             const char *overText = "Game Over";
             const char *restartText = "SPACE / CLICK to restart";
+            const int finalScoreFontSize = 88;
             DrawRectangle(0, 0, screenWidth, screenHeight, {0, 55, 80, 80});
-            DrawText(overText, screenWidth / 2 - MeasureText(overText, 50) / 2, 218, 50, WHITE);
-            DrawText(restartText, screenWidth / 2 - MeasureText(restartText, 24) / 2, 286, 24, RAYWHITE);
+            DrawText(scoreText, screenWidth / 2 - MeasureText(scoreText, finalScoreFontSize) / 2, 145, finalScoreFontSize, WHITE);
+            DrawText(overText, screenWidth / 2 - MeasureText(overText, 50) / 2, 238, 50, WHITE);
+            DrawText(restartText, screenWidth / 2 - MeasureText(restartText, 24) / 2, 306, 24, RAYWHITE);
         }
 
         EndDrawing();
