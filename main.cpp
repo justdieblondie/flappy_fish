@@ -390,7 +390,52 @@ int main()
         }
     };
 
-    auto releaseObstacleBlock = [&](ObstacleBlock &block, float hitX, float hitY, float impactSpeed, float obstacleSpeed)
+    auto currentImpactSpeed = [&](float obstacleSpeed)
+    {
+        return std::sqrt(obstacleSpeed * obstacleSpeed + fishVelocity * fishVelocity);
+    };
+
+    auto currentImpactStrength = [&](float impactSpeed)
+    {
+        const float fishSpeed = std::abs(fishVelocity);
+        const float fishSpeedFactor = std::clamp(fishSpeed / 420.0f, 0.0f, 2.4f);
+        const float impactFactor = std::clamp((impactSpeed - baseObstacleSpeed) / 360.0f, 0.0f, 2.4f);
+        return 1.0f + fishSpeedFactor * 0.55f + impactFactor * 0.75f;
+    };
+
+    auto gapTopY = [&](const Obstacle &obstacle)
+    {
+        return obstacle.gapY - obstacleGap * 0.5f;
+    };
+
+    auto gapBottomY = [&](const Obstacle &obstacle)
+    {
+        return obstacle.gapY + obstacleGap * 0.5f;
+    };
+
+    auto isTopObstacleBlock = [](const Obstacle &obstacle, const ObstacleBlock &block)
+    {
+        return block.localY < obstacle.gapY;
+    };
+
+    auto freeEdgeY = [&](const Obstacle &obstacle, const ObstacleBlock &block)
+    {
+        return isTopObstacleBlock(obstacle, block) ? gapTopY(obstacle) : gapBottomY(obstacle);
+    };
+
+    auto anchoredSectionHeight = [&](const Obstacle &obstacle, const ObstacleBlock &block)
+    {
+        return isTopObstacleBlock(obstacle, block) ? gapTopY(obstacle) : seaFloorY - gapBottomY(obstacle);
+    };
+
+    auto freeEdgeWeakness = [&](const Obstacle &obstacle, const ObstacleBlock &block)
+    {
+        const float sectionHeight = std::max(anchoredSectionHeight(obstacle, block), obstacleBlockSize);
+        const float distanceFromFreeEdge = std::abs(block.localY - freeEdgeY(obstacle, block));
+        return 1.0f - std::clamp(distanceFromFreeEdge / sectionHeight, 0.0f, 1.0f);
+    };
+
+    auto releaseObstacleBlock = [&](const Obstacle &obstacle, ObstacleBlock &block, float hitX, float hitY, float impactSpeed, float obstacleSpeed)
     {
         if (block.released || !b2Body_IsValid(block.body))
         {
@@ -417,11 +462,17 @@ int main()
         b2Body_SetType(block.body, b2_dynamicBody);
         b2Body_SetAwake(block.body, true);
 
-        const float kick = std::clamp(impactSpeed / 105.0f, 2.2f, 6.2f);
+        const float fishSpeed = std::abs(fishVelocity);
+        const float kick = std::clamp(impactSpeed / 92.0f + fishSpeed / 260.0f, 2.2f, 12.5f);
+        const int angularLimit = static_cast<int>(std::clamp(850.0f + currentImpactStrength(impactSpeed) * 520.0f, 900.0f, 2800.0f));
+        const float edgeWeakness = freeEdgeWeakness(obstacle, block);
+        const float openEdgeDirection = isTopObstacleBlock(obstacle, block) ? 1.0f : -1.0f;
+        const float openEdgeKick = openEdgeDirection * currentImpactStrength(impactSpeed) * (1.25f + edgeWeakness * 2.25f);
         b2Body_SetLinearVelocity(
             block.body,
-            {-ToMeters(obstacleSpeed) + dx * kick, ToMeters(fishVelocity) + dy * kick - 0.8f});
-        b2Body_SetAngularVelocity(block.body, static_cast<float>(GetRandomValue(-900, 900)) / 100.0f);
+            {-ToMeters(obstacleSpeed) + dx * kick * (0.85f + edgeWeakness * 0.25f),
+             ToMeters(fishVelocity) * 0.35f + dy * kick * 0.45f + openEdgeKick});
+        b2Body_SetAngularVelocity(block.body, static_cast<float>(GetRandomValue(-angularLimit, angularLimit)) / 100.0f);
     };
 
     auto blocksTouch = [](const ObstacleBlock &a, const ObstacleBlock &b)
@@ -546,7 +597,7 @@ int main()
             ObstacleBlock &block = obstacle.blocks[i];
             if (!block.released && b2Body_IsValid(block.body) && !connected[i])
             {
-                releaseObstacleBlock(block, hitX, hitY, impactSpeed * 0.72f, obstacleSpeed);
+                releaseObstacleBlock(obstacle, block, hitX, hitY, impactSpeed * 0.72f, obstacleSpeed);
             }
         }
     };
@@ -555,9 +606,16 @@ int main()
     {
         const float centerX = fishCollider.x + fishCollider.width * 0.5f;
         const float centerY = fishCollider.y + fishCollider.height * 0.5f;
-        const float impactSpeed = std::sqrt(obstacleSpeed * obstacleSpeed + fishVelocity * fishVelocity);
-        const float damageRadius = std::clamp(impactSpeed * 0.095f, obstacleBlockSize * 2.0f, obstacleBlockSize * 6.5f);
-        const float damageRadiusSquared = damageRadius * damageRadius;
+        const float impactSpeed = currentImpactSpeed(obstacleSpeed);
+        const float impactStrength = currentImpactStrength(impactSpeed);
+        const float damageRadius = std::clamp(
+            obstacleBlockSize * (1.8f + impactStrength * 2.35f),
+            obstacleBlockSize * 2.0f,
+            obstacleBlockSize * 12.0f);
+        const float fractureRadius = std::clamp(
+            damageRadius + obstacleBlockSize * impactStrength * 1.4f,
+            damageRadius,
+            obstacleBlockSize * 16.0f);
         bool releasedAnyBlock = false;
 
         for (ObstacleBlock &block : obstacle.blocks)
@@ -574,17 +632,55 @@ int main()
             const float dx = blockX - closestX;
             const float dy = blockY - closestY;
             const float distanceSquared = dx * dx + dy * dy;
+            const float edgeWeakness = freeEdgeWeakness(obstacle, block);
+            const float sectionDamageRadius = damageRadius * (0.72f + edgeWeakness * 0.56f + std::clamp((impactStrength - 1.0f) * 0.08f, 0.0f, 0.18f));
+            const float sectionFractureRadius = fractureRadius * (0.74f + edgeWeakness * 0.42f);
+            const float sectionDamageRadiusSquared = sectionDamageRadius * sectionDamageRadius;
+            const float sectionFractureRadiusSquared = sectionFractureRadius * sectionFractureRadius;
+            const float distanceFromFreeEdge = std::abs(block.localY - freeEdgeY(obstacle, block));
+            const float chippedLipDepth = obstacleBlockSize * (2.0f + impactStrength * 2.1f);
+            const bool fragileLipBlock = distanceFromFreeEdge <= chippedLipDepth;
 
-            if (distanceSquared <= damageRadiusSquared)
+            if (distanceSquared <= sectionDamageRadiusSquared ||
+                (fragileLipBlock && distanceSquared <= sectionFractureRadiusSquared * 0.82f))
             {
-                releaseObstacleBlock(block, centerX, centerY, impactSpeed, obstacleSpeed);
+                const float distance = std::sqrt(distanceSquared);
+                const float centeredHitBoost = 1.0f + (1.0f - std::clamp(distance / sectionDamageRadius, 0.0f, 1.0f)) * 0.35f;
+                const float lipBoost = fragileLipBlock ? 1.0f + edgeWeakness * 0.28f : 1.0f;
+                releaseObstacleBlock(obstacle, block, centerX, centerY, impactSpeed * centeredHitBoost * lipBoost, obstacleSpeed);
                 releasedAnyBlock = true;
+            }
+            else if (impactStrength > 1.35f && distanceSquared <= sectionFractureRadiusSquared)
+            {
+                const float ringProgress = std::sqrt(distanceSquared) / sectionFractureRadius;
+                const int fracturePattern = static_cast<int>(block.localX / obstacleBlockSize) +
+                                            static_cast<int>(block.localY / obstacleBlockSize) * 3 +
+                                            (isTopObstacleBlock(obstacle, block) ? 1 : 4);
+                const float fractureChance = std::clamp((impactStrength - 1.35f) * (0.18f + edgeWeakness * 0.36f), 0.0f, 0.86f);
+
+                if ((fracturePattern % 7) < static_cast<int>(fractureChance * 7.0f * (1.18f - ringProgress * 0.5f)))
+                {
+                    releaseObstacleBlock(obstacle, block, centerX, centerY, impactSpeed * (0.68f + edgeWeakness * 0.28f), obstacleSpeed);
+                    releasedAnyBlock = true;
+                }
+            }
+            else if (impactStrength > 2.25f && distanceSquared <= sectionFractureRadiusSquared * (1.05f + edgeWeakness * 0.35f))
+            {
+                const int fracturePattern = static_cast<int>(block.localX / obstacleBlockSize) * 5 +
+                                            static_cast<int>(block.localY / obstacleBlockSize) +
+                                            (isTopObstacleBlock(obstacle, block) ? 2 : 6);
+
+                if (fracturePattern % 11 == 0)
+                {
+                    releaseObstacleBlock(obstacle, block, centerX, centerY, impactSpeed * (0.55f + edgeWeakness * 0.2f), obstacleSpeed);
+                    releasedAnyBlock = true;
+                }
             }
         }
 
         if (releasedAnyBlock)
         {
-            releaseDisconnectedObstacleBlocks(obstacle, centerX, centerY, impactSpeed, obstacleSpeed);
+            releaseDisconnectedObstacleBlocks(obstacle, centerX, centerY, impactSpeed * impactStrength, obstacleSpeed);
         }
     };
 
