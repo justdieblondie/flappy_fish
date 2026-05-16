@@ -614,9 +614,27 @@ int main()
         }
     };
 
+    auto fishRotationForVelocity = [](float velocity)
+    {
+        return std::clamp(velocity / 16.0f, -22.0f, 32.0f);
+    };
+
     auto currentFishRotation = [&]()
     {
-        return std::clamp(fishVelocity / 16.0f, -22.0f, 32.0f);
+        return fishRotationForVelocity(fishVelocity);
+    };
+
+    auto seaFloorContactFishRotation = [&](float previousFishY, float previousFishVelocity)
+    {
+        if (fishY <= previousFishY)
+        {
+            return fishRotationForVelocity(fishVelocity);
+        }
+
+        const float lowestFishY = seaFloorY - fishCollisionHeight * 0.5f;
+        const float contactProgress = std::clamp((lowestFishY - previousFishY) / (fishY - previousFishY), 0.0f, 1.0f);
+        const float contactVelocity = previousFishVelocity + (fishVelocity - previousFishVelocity) * contactProgress;
+        return fishRotationForVelocity(contactVelocity);
     };
 
     auto startGameOver = [&]()
@@ -626,14 +644,14 @@ int main()
         gameOverRestartTimer = gameOverRestartDelay;
     };
 
-    auto clampFishToSeaFloor = [&]()
+    auto clampFishToSeaFloor = [&](float contactRotation)
     {
         const float lowestFishY = seaFloorY - fishCollisionHeight * 0.5f;
-        if (fishY > lowestFishY)
+        if (fishY >= lowestFishY)
         {
             if (!fishRestingOnSeaFloor)
             {
-                restingFishRotation = currentFishRotation();
+                restingFishRotation = contactRotation;
                 fishRestingOnSeaFloor = true;
             }
 
@@ -787,9 +805,11 @@ int main()
             {
                 const float motionDt = std::min(dt, gameOverMotionTimer);
                 const float obstacleSpeed = currentObstacleSpeed();
+                const float previousFishY = fishY;
+                const float previousFishVelocity = fishVelocity;
                 fishVelocity += gravity * motionDt;
                 fishY += fishVelocity * motionDt;
-                clampFishToSeaFloor();
+                clampFishToSeaFloor(seaFloorContactFishRotation(previousFishY, previousFishVelocity));
                 advanceWorldObjects(motionDt, obstacleSpeed);
 
                 Rectangle fishCollider = {
@@ -833,6 +853,8 @@ int main()
                 fishVelocity = swimForce;
             }
 
+            const float previousFishY = fishY;
+            const float previousFishVelocity = fishVelocity;
             fishVelocity += gravity * dt;
             fishY += fishVelocity * dt;
 
@@ -845,7 +867,7 @@ int main()
             if (fishCollider.y < 0.0f || fishCollider.y + fishCollider.height > seaFloorY)
             {
                 startGameOver();
-                clampFishToSeaFloor();
+                clampFishToSeaFloor(seaFloorContactFishRotation(previousFishY, previousFishVelocity));
             }
 
             const float obstacleSpeed = currentObstacleSpeed();
